@@ -1,0 +1,111 @@
+# 📊 Wireshark Traffic Analysis Report
+
+## 📌 Objective
+
+To capture and analyze network traffic using Wireshark and understand the behavior of different network protocols.
+
+---
+
+## 🛠 Tool Used
+
+* Wireshark
+
+---
+
+## 🔍 Traffic Capture Details
+
+* Capture Interface: Wi-Fi 
+* Capture Duration: 5 minutes
+* Traffic Type: Live network traffic
+
+---
+
+## 🌐 Protocol Analysis
+
+### 🔹 1. ICMP (Ping) Analysis
+
+* Filter Used: `icmp`
+* Observations:
+
+  * Captured Echo Request and Echo Reply packets
+  * Verified successful communication between source and destination
+  * Measured response time and packet size
+* Conclusion:
+  ICMP is used for network diagnostics and connectivity testing.
+
+---
+
+### 🔹 2. TCP SYN Analysis
+
+* Filter Used: `tcp.flags.syn==1 && tcp.flags.ack==0`
+* Observations:
+
+  * Captured SYN packets initiating TCP connections
+  * Identified source and destination ports (e.g., 80, 443)
+  * Observed start of TCP three-way handshake
+* Conclusion:
+  TCP SYN packets indicate connection initiation between client and server.
+
+---
+
+### 🔹 3. DNS Analysis
+
+* Filter Used: `dns`
+* Observations:
+
+  * Captured DNS query and response packets
+  * Identified domain names and corresponding IP addresses
+  * Observed resolution process
+* Conclusion:
+  DNS translates domain names into IP addresses for communication.
+
+---
+
+### 🔹 4. HTTP Analysis
+
+* Filter Used: `http`
+* Observations:
+
+  * Captured HTTP GET requests
+  * Observed client-server communication
+  * Identified requested resources and status behavior
+* Conclusion:
+  HTTP is used for web communication between client and server.
+
+---
+
+### 🔹 5. SSH Analysis
+
+* Filter Used: `tcp.port == 22`
+* Observations:
+
+  * Captured SSH packets over port 22
+  * Data appears encrypted and unreadable
+  * Observed session establishment
+* Conclusion:
+  SSH provides secure encrypted communication between systems.
+
+---
+
+## 🚨 Key Findings
+
+* Different protocols operate at different layers of networking
+* TCP establishes reliable connections before data transfer
+* DNS plays a critical role in resolving domain names
+* ICMP helps in diagnosing network issues
+* SSH ensures secure communication through encryption
+
+---
+
+## ⚠️ Limitations
+
+* Encrypted protocols like SSH cannot be fully analyzed
+* Capture limited to local network traffic
+
+---
+
+## ✅ Final Conclusion
+
+This analysis provided hands-on experience with real-time network traffic and improved understanding of packet-level communication. It also helped in learning how to filter and interpret different protocols using Wireshark, which is essential for cybersecurity and SOC Analyst roles.
+
+---
